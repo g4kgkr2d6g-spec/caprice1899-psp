@@ -13,7 +13,12 @@ jobs:
       - name: Build PSP
         run: |
           sudo apt-get update
-          sudo apt-get install -y pspdev
+          - name: Install PSP toolchain
+  run: |
+    git clone https://github.com/pspdev/pspdev.git
+    cd pspdev
+    ./prepare.sh
+    ./build.sh
           make
       - name: Upload game
         uses: actions/upload-artifact@v4
